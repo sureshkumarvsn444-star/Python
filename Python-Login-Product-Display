@@ -1,0 +1,68 @@
+# Login System with 3 Password Attempts
+
+username = input("Enter Username: ")
+
+correct_username = "admin"
+correct_password = "12345"
+
+if username == correct_username:
+
+    for i in range(1, 4):
+
+        password = input("Enter Password: ")
+
+        if password == correct_password:
+
+            print("\nPassword Condition: True")
+            print("Login Successful!")
+
+            # Product Display
+            print("\n----- PRODUCT LIST -----")
+            print("1. Laptop  - Rs. 45000")
+            print("2. Mobile  - Rs. 20000")
+            print("3. Tablet  - Rs. 15000")
+
+            choice = int(input("\nSelect Product (1-3): "))
+
+            if choice == 1:
+                product = "Laptop"
+                price = 45000
+
+            elif choice == 2:
+                product = "Mobile"
+                price = 20000
+
+            elif choice == 3:
+                product = "Tablet"
+                price = 15000
+
+            else:
+                product = None
+
+            if product:
+                print("\n----- PRODUCT DETAILS -----")
+                print("Product Name:", product)
+                print("Product Price: Rs.", price)
+
+                submit = input("\nDo you want to submit? (yes/no): ")
+
+                if submit.lower() == "yes":
+                    print("\nOrder Submitted Successfully!")
+                else:
+                    print("\nOrder Cancelled!")
+
+            else:
+                print("Invalid Product Selection")
+
+            break
+
+        else:
+            print("Wrong Password!")
+            print("Attempts Left:", 3 - i)
+
+    else:
+        print("\nPassword Condition: False")
+        print("Account Blocked!")
+
+else:
+    print("Invalid Username!")
